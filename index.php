@@ -1,5 +1,7 @@
 <?php
 include('config/database.php');
+if ($conn->connect_error) {
+    die("Lỗi kết nối: " . $conn->connect_error);}
 session_start();
 
 function checkDDoSProtection() {

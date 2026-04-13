@@ -1,24 +1,26 @@
 <?php
-// Lấy từ biến môi trường Render
-$host     = getenv('DB_HOST');
+// Kết nối với TiDB Cloud (MySQL compatible) trên Render
+$host     = getenv('DB_HOST') ?: 'localhost';
 $port     = getenv('DB_PORT') ?: '4000';
 $dbname   = getenv('DB_DATABASE') ?: 'test';
 $username = getenv('DB_USERNAME');
 $password = getenv('DB_PASSWORD');
 
-$dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+$conn = new mysqli($host, $username, $password, $dbname, $port);
 
-$options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::MYSQL_ATTR_SSL_CA      => '/etc/ssl/certs/ca-certificates.crt',   // Dùng CA có sẵn trên Render
-    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false   // Quan trọng: tắt verify để tránh lỗi SSL
-];
+// Fix SSL (rất quan trọng với TiDB Cloud)
+mysqli_options($conn, MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, false);
 
-try {
-    $pdo = new PDO($dsn, $username, $password, $options);
-    // echo "✅ Kết nối TiDB Cloud thành công!";
-} catch (PDOException $e) {
-    die("❌ Lỗi kết nối database: " . $e->getMessage());
+// Kiểm tra kết nối
+if ($conn->connect_error) {
+    die("Lỗi kết nối database: " . $conn->connect_error);
 }
+
+// Set charset
+$conn->set_charset("utf8mb4");
+
+// echo "Kết nối TiDB Cloud thành công!";  // Tạm comment dòng này
+
+// Để debug sau này nếu cần
+// error_log("Database connected successfully");
 ?>
