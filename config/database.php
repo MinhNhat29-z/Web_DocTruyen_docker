@@ -1,19 +1,17 @@
 <?php
-// Lấy thông tin từ ENV (Render)
-$servername = getenv("MYSQLHOST");
-$username   = getenv("MYSQLUSER");
-$password   = getenv("MYSQLPASSWORD");
-$dbname     = getenv("MYSQLDATABASE");
-$port       = getenv("MYSQLPORT");
+// Tên trong ngoặc phải khớp 100% với cột KEY trên Render
+$servername = getenv("DB_HOST");
+$username   = getenv("DB_USER");
+$password   = getenv("DB_PASS");
+$dbname     = getenv("DB_NAME");
+$port       = getenv("DB_PORT");
 
 // Tạo kết nối
 $conn = new mysqli($servername, $username, $password, $dbname, $port);
 
-// Kiểm tra lỗi
 if ($conn->connect_error) {
     die("Kết nối thất bại: " . $conn->connect_error);
 }
 
-// Fix lỗi tiếng Việt
 $conn->set_charset("utf8mb4");
 ?>
