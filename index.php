@@ -118,7 +118,7 @@ function getAllViews($slugs) {
     global $conn;
     if (empty($slugs)) return [];
     $placeholders = implode(',', array_fill(0, count($slugs), '?'));
-    $stmt = $conn->prepare("SELECT slug, views, daily_views FROM truyen WHERE slug IN ($placeholders)");
+    $stmt = $conn->prepare("SELECT slug, views, daily_views FROM `test`.`truyen` WHERE slug IN ($placeholders)");
     $stmt->bind_param(str_repeat('s', count($slugs)), ...$slugs);
     $stmt->execute();
     $result = $stmt->get_result();
