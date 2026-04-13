@@ -1,19 +1,18 @@
 <?php
-// Lấy thông tin từ ENV (Render)
-$servername = getenv("MYSQLHOST");
-$username   = getenv("MYSQLUSER");
-$password   = getenv("MYSQLPASSWORD");
-$dbname     = getenv("MYSQLDATABASE");
-$port       = getenv("MYSQLPORT");
+// Điền trực tiếp thông số từ Railway của Nhật vào đây
+$host = "monorail.proxy.rlwy.net";
+$user = "root";
+$pass = "bLjDgkueBaQwQyolJIWjlWRmKVGOZvpP";
+$db   = "railway";
+$port = 43165;
 
-// Tạo kết nối
-$conn = new mysqli($servername, $username, $password, $dbname, $port);
+// Kết nối
+$conn = new mysqli($host, $user, $pass, $db, $port);
 
-// Kiểm tra lỗi
+// Kiểm tra
 if ($conn->connect_error) {
     die("Kết nối thất bại: " . $conn->connect_error);
 }
 
-// Fix lỗi tiếng Việt
 $conn->set_charset("utf8mb4");
 ?>
