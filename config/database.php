@@ -1,18 +1,24 @@
 <?php
-// Điền trực tiếp thông số từ Railway của Nhật vào đây
-$host = "monorail.proxy.rlwy.net";
-$user = "root";
-$pass = "bLjDgkueBaQwQyolJIWjlWRmKVGOZvpP";
-$db   = "railway";
-$port = 43165;
+// Lấy từ biến môi trường Render
+$host     = getenv('DB_HOST');
+$port     = getenv('DB_PORT') ?: '4000';
+$dbname   = getenv('DB_DATABASE') ?: 'test';
+$username = getenv('DB_USERNAME');
+$password = getenv('DB_PASSWORD');
 
-// Kết nối
-$conn = new mysqli($host, $user, $pass, $db, $port);
+$dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
 
-// Kiểm tra
-if ($conn->connect_error) {
-    die("Kết nối thất bại: " . $conn->connect_error);
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::MYSQL_ATTR_SSL_CA      => '/etc/ssl/certs/ca-certificates.crt',   // Dùng CA có sẵn trên Render
+    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false   // Quan trọng: tắt verify để tránh lỗi SSL
+];
+
+try {
+    $pdo = new PDO($dsn, $username, $password, $options);
+    // echo "✅ Kết nối TiDB Cloud thành công!";
+} catch (PDOException $e) {
+    die("❌ Lỗi kết nối database: " . $e->getMessage());
 }
-
-$conn->set_charset("utf8mb4");
 ?>
